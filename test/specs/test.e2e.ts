@@ -1,4 +1,5 @@
 import { $, expect } from '@wdio/globals'
+import LoginPage from '../pageobjects/login.page.js'
 
 describe('My Login application', () => {
     it('should login with valid credentials', async () => {
@@ -16,27 +17,19 @@ describe('My Login application', () => {
         // Scroll & Klik 'Text Entry dialog' (Sudah pakai d kecil sesuai Inspector)
         const textEntryMenu = await $('~Text Entry dialog');
         await textEntryMenu.scrollIntoView({ direction: 'down' });
+
         await browser.pause(2000); // Jeda agar scroll selesai
+
         await textEntryMenu.click();
 
-        // Isi field name
-        const nameField = await $('id:io.appium.android.apis:id/username_edit');
-        await nameField.waitForDisplayed({ timeout: 5000 });
-        await nameField.setValue('Mawi');
-
-        // Isi password
-        const passwordField = await $('id:io.appium.android.apis:id/password_edit');
-        await passwordField.waitForDisplayed({ timeout: 5000 });
-        await passwordField.setValue('password123');
-
-        // Verify
-        await expect(nameField).toHaveText('Mawi'); // Nama akan terbaca teksnya
-        await expect(passwordField).toBeDisplayed();
-
-        // Klik tombol OK
-        const btnOk = await $('id:android:id/button1');
-        await btnOk.click();
-
+        await browser.pause(2000);
+        // Panggil actions - POM
+        await LoginPage.inputUsername.setValue('Mawi');
+        await LoginPage.inputPassword.setValue('password123');
+        // Verifikasi
+        await expect(LoginPage.inputUsername).toHaveText('Mawi');
+        await expect(LoginPage.inputPassword).toHaveAttribute('password', 'true');
+        await LoginPage.btnSubmit.click();
         // Jeda sebelum menutup sesi tes
         await browser.pause(3000);
     });
